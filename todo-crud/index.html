@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List CRUD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Todo List</h1>
+      <p class="subtitle">Todo List CRUD using HTML, CSS, JavaScript, Supabase &amp; Vercel</p>
+    </header>
+
+    <!-- Success / Error Message Banner -->
+    <div id="messageBox" class="message-box hidden" role="status" aria-live="polite"></div>
+
+    <!-- CREATE: Add Task Form -->
+    <form id="todoForm" class="todo-form" novalidate>
+      <label for="taskInput" class="sr-only">Enter your task</label>
+      <input
+        type="text"
+        id="taskInput"
+        class="task-input"
+        placeholder="Enter your task"
+        maxlength="200"
+        autocomplete="off"
+        required
+      />
+      <button type="submit" id="addTaskBtn" class="btn btn-primary">Add Task</button>
+    </form>
+
+    <!-- READ: Todo Table -->
+    <section class="table-section" aria-label="Todo list">
+      <div class="table-header">
+        <h2>Tasks</h2>
+        <span id="taskCount" class="task-count">0 tasks</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="todo-table">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Status</th>
+              <th>Created At</th>
+              <th class="actions-col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="todoTableBody">
+            <!-- Tasks from Supabase will be inserted here -->
+          </tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state hidden">
+        No tasks yet. Enter a task above and click "Add Task".
+      </div>
+
+      <div id="loadingState" class="loading-state hidden">
+        Loading tasks from Supabase...
+      </div>
+    </section>
+  </main>
+
+  <!-- UPDATE: Edit Task Modal -->
+  <div id="editModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <h2 id="editModalTitle">Edit Task</h2>
+      <form id="editForm">
+        <input type="hidden" id="editTaskId" />
+
+        <div class="form-group">
+          <label for="editTaskInput">Task</label>
+          <input
+            type="text"
+            id="editTaskInput"
+            class="task-input"
+            placeholder="Enter updated task"
+            maxlength="200"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="editStatusSelect">Status</label>
+          <select id="editStatusSelect" class="status-select">
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelEditBtn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="saveEditBtn" class="btn btn-primary">Update Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE: Confirmation Modal -->
+  <div id="deleteModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card">
+      <h2 id="deleteModalTitle">Confirm Delete</h2>
+      <p class="modal-text">Are you sure you want to delete this task?</p>
+      <p id="deleteTaskPreview" class="delete-preview"></p>
+      <div class="modal-actions">
+        <button type="button" id="cancelDeleteBtn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supabase JavaScript Client (v2) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
